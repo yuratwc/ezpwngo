@@ -182,6 +182,4 @@ Using this library to interact with systems you do not own or have explicit writ
 
 **Always obtain proper written consent before using tools like EZPWNGO on any system.** Unauthorized use is prohibited.
 
-## License
-
-Copyright © 2024 EZPWNGO Project. All Rights Reserved.
+---
