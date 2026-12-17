@@ -1,0 +1,3 @@
+# ezpwngo - Go library for penetration testing utilities
+
+module github.com/yuratwc/ezpwngo

